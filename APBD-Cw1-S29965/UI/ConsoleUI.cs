@@ -13,4 +13,16 @@ public class ConsoleUI
         Console.WriteLine($"Overdue rentals: {report.OverdueRentals}");
         Console.WriteLine("----------------------------");
     }
+
+    public void PrintReturnInfo(RentalReturnResult result)
+    {
+        Console.WriteLine("------- RENTAL RETURNED ------");
+        Console.WriteLine($"Item returned: {result.DeviceName}");
+        Console.WriteLine($"Borrower: {result.UserName}");
+        if (result.Penalty > 0)
+        {
+            Console.WriteLine($"Late return penalty: {result.Penalty} PLN");
+        }
+        Console.WriteLine("----------------------------");
+    }
 }

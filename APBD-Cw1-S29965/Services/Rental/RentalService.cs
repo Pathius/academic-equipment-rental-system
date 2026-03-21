@@ -36,7 +36,7 @@ public class RentalService : IRentalService
         _deviceService.SetStatus(device.Id, DeviceStatus.Unavailable, DeviceUnavailabilityReason.Rented);
     }
 
-    public void ReturnDevice(Guid rentalRecordId)
+    public RentalReturnResult ReturnDevice(Guid rentalRecordId)
     {
         var rental = _rentals.FirstOrDefault(rental => rental.Id == rentalRecordId);
 
@@ -47,8 +47,13 @@ public class RentalService : IRentalService
 
         rental.ReturnDate = DateTime.Now;
         _deviceService.SetStatus(rental.RentedDevice.Id, DeviceStatus.Available);
-        
-        // TODO: Calculate penalty if return is overdue
+
+        return new RentalReturnResult
+        {
+            DeviceName = rental.RentedDevice.Name,
+            UserName = $"{rental.Renter.Name} {rental.Renter.Surname}",
+            Penalty = RentalPenaltyCalculator.CalculatePenalty(rental)
+        };
     }
 
     public List<RentalRecord> GetUserActiveRentals(UserType user)
