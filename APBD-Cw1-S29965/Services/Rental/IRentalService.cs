@@ -6,9 +6,13 @@ namespace APBD_Cw1_S29965.Services.Rental;
 
 public interface IRentalService
 {
+    void Clear();
     void RentDevice(UserType user, DeviceType device, DateTime dueDate);
-    void ReturnDevice(Guid rentalRecordId);
+    RentalReturnResult ReturnDevice(Guid rentalRecordId);
     List<RentalRecord> GetUserActiveRentals(UserType user);
     List<RentalRecord> GetUserOverdueRentals(UserType user);
+    List<RentalRecord> GetAllOverdueRentals();
+    List<RentalRecord> GetAll();
+    void LoadRental(RentalRecord rental);
     RentalReport GenerateReport();
 }

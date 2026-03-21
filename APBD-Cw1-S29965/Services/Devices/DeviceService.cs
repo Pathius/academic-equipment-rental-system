@@ -8,6 +8,11 @@ public class DeviceService : IDeviceService
 {
     private readonly List<DeviceType> _devices = [];
 
+    public void Clear()
+    {
+        _devices.Clear();
+    }
+
     public void AddDevice(DeviceType device)
     {
         _devices.Add(device);

@@ -6,6 +6,11 @@ public class UserService : IUserService
 {
     private readonly List<UserType> _users = [];
 
+    public void Clear()
+    {
+        _users.Clear();
+    }
+
     public void AddUser(UserType user)
     {
         _users.Add(user);

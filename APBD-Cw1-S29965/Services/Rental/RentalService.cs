@@ -17,6 +17,11 @@ public class RentalService : IRentalService
         _deviceService = deviceService;
     }
 
+    public void Clear()
+    {
+        _rentals.Clear();
+    }
+
     public void RentDevice(UserType user, DeviceType device, DateTime dueDate)
     {
         if (device.Status != DeviceStatus.Available)
@@ -36,7 +41,7 @@ public class RentalService : IRentalService
         _deviceService.SetStatus(device.Id, DeviceStatus.Unavailable, DeviceUnavailabilityReason.Rented);
     }
 
-    public void ReturnDevice(Guid rentalRecordId)
+    public RentalReturnResult ReturnDevice(Guid rentalRecordId)
     {
         var rental = _rentals.FirstOrDefault(rental => rental.Id == rentalRecordId);
 
@@ -47,8 +52,13 @@ public class RentalService : IRentalService
 
         rental.ReturnDate = DateTime.Now;
         _deviceService.SetStatus(rental.RentedDevice.Id, DeviceStatus.Available);
-        
-        // TODO: Calculate penalty if return is overdue
+
+        return new RentalReturnResult
+        {
+            DeviceName = rental.RentedDevice.Name,
+            UserName = $"{rental.Renter.Name} {rental.Renter.Surname}",
+            Penalty = RentalPenaltyCalculator.CalculatePenalty(rental)
+        };
     }
 
     public List<RentalRecord> GetUserActiveRentals(UserType user)
@@ -61,6 +71,23 @@ public class RentalService : IRentalService
         return _rentals
             .Where(rental => rental.Renter == user && rental.ReturnDate is null && rental.DueDate < DateTime.Now)
             .ToList();
+    }
+
+    public List<RentalRecord> GetAllOverdueRentals()
+    {
+        return _rentals
+            .Where(rental => rental.ReturnDate is null && rental.DueDate < DateTime.Now)
+            .ToList();
+    }
+
+    public List<RentalRecord> GetAll()
+    {
+        return _rentals.ToList();
+    }
+
+    public void LoadRental(RentalRecord rental)
+    {
+        _rentals.Add(rental);
     }
 
     public RentalReport GenerateReport()

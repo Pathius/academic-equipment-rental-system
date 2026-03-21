@@ -1,4 +1,5 @@
 using APBD_Cw1_S29965.Data;
+using APBD_Cw1_S29965.Demo;
 using APBD_Cw1_S29965.Services.Devices;
 using APBD_Cw1_S29965.Services.Rental;
 using APBD_Cw1_S29965.Services.User;
@@ -11,6 +12,7 @@ var ui = new ConsoleUI();
 
 DataSeeder.SeedDevices(deviceService);
 DataSeeder.SeedUsers(userService);
-DataSeeder.SeedRentals(rentalService, userService, deviceService);
 
-ui.PrintReport(rentalService.GenerateReport());
+var demo = new DemoScenario(ui);
+var menu = new Menu(deviceService, userService, rentalService, ui, demo);
+menu.Run();

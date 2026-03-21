@@ -5,7 +5,7 @@ namespace APBD_Cw1_S29965.Models.Rental;
 
 public class RentalRecord
 {
-    public Guid Id { get; } = Guid.NewGuid();
+    public Guid Id { get; set; } = Guid.NewGuid();
     public UserType Renter { get; set; }
     public DeviceType RentedDevice { get; set; }
     public DateTime Date { get; set; }
