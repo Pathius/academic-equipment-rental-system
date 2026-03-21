@@ -10,5 +10,6 @@ public interface IRentalService
     RentalReturnResult ReturnDevice(Guid rentalRecordId);
     List<RentalRecord> GetUserActiveRentals(UserType user);
     List<RentalRecord> GetUserOverdueRentals(UserType user);
+    List<RentalRecord> GetAllOverdueRentals();
     RentalReport GenerateReport();
 }

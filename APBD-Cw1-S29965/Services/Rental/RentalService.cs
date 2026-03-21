@@ -68,6 +68,13 @@ public class RentalService : IRentalService
             .ToList();
     }
 
+    public List<RentalRecord> GetAllOverdueRentals()
+    {
+        return _rentals
+            .Where(rental => rental.ReturnDate is null && rental.DueDate < DateTime.Now)
+            .ToList();
+    }
+
     public RentalReport GenerateReport()
     {
         return new RentalReport

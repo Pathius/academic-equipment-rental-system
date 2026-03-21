@@ -56,4 +56,14 @@ public class ConsoleUI
         }
         Console.WriteLine("----------------------------");
     }
+
+    public void PrintOverdueRentals(List<RentalRecord> rentals)
+    {
+        Console.WriteLine("------- OVERDUE RENTALS ------");
+        foreach (var rental in rentals)
+        {
+            Console.WriteLine($"{rental.RentedDevice.Name} | Borrower: {rental.Renter.Name} {rental.Renter.Surname} | Due date: {rental.DueDate:yyyy-MM-dd}");
+        }
+        Console.WriteLine("----------------------------");
+    }
 }
