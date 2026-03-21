@@ -7,9 +7,11 @@ public abstract class Device
     public Guid Id { get; } = Guid.NewGuid();
     public string Name { get; set; }
     public DeviceStatus Status { get; set; }
+    public DeviceUnavailabilityReason? UnavailabilityReason { get; set; }
     
-    protected Device(string name, DeviceStatus status) {
+    protected Device(string name, DeviceStatus status, DeviceUnavailabilityReason? reason = null) {
         Name = name;
         Status = status;
+        UnavailabilityReason = reason;
     }
 }
