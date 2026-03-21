@@ -14,4 +14,5 @@ DataSeeder.SeedDevices(deviceService);
 DataSeeder.SeedUsers(userService);
 
 var demo = new DemoScenario(ui);
-demo.Run();
+var menu = new Menu(deviceService, userService, rentalService, ui, demo);
+menu.Run();
