@@ -2,6 +2,7 @@ using APBD_Cw1_S29965.Enums;
 using APBD_Cw1_S29965.Models.Device;
 using APBD_Cw1_S29965.Models.User;
 using APBD_Cw1_S29965.Services.Devices;
+using APBD_Cw1_S29965.Services.Rental;
 using APBD_Cw1_S29965.Services.User;
 using DeviceType = APBD_Cw1_S29965.Models.Device.Device;
 using UserType = APBD_Cw1_S29965.Models.User.User;
@@ -44,5 +45,15 @@ public static class DataSeeder
         {
             userService.AddUser(user);
         }
+    }
+
+    public static void SeedRentals(IRentalService rentalService, IUserService userService, IDeviceService deviceService)
+    {
+        var users = userService.GetAll();
+        var devices = deviceService.GetAvailable();
+
+        rentalService.RentDevice(users[0], devices[0], DateTime.Now.AddDays(5));
+        rentalService.RentDevice(users[1], devices[1], DateTime.Now.AddDays(5));
+        rentalService.RentDevice(users[2], devices[2], DateTime.Now.AddDays(2));
     }
 }
