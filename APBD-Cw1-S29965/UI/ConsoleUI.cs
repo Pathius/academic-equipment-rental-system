@@ -1,4 +1,5 @@
 using APBD_Cw1_S29965.Models.Rental;
+using DeviceType = APBD_Cw1_S29965.Models.Device.Device;
 
 namespace APBD_Cw1_S29965.UI;
 
@@ -32,6 +33,26 @@ public class ConsoleUI
         foreach (var rental in rentals)
         {
             Console.WriteLine($"{rental.RentedDevice.Name} | Due date: {rental.DueDate:yyyy-MM-dd}");
+        }
+        Console.WriteLine("----------------------------");
+    }
+
+    public void PrintAllDevices(List<DeviceType> devices)
+    {
+        Console.WriteLine("------- ALL DEVICES ------");
+        foreach (var device in devices)
+        {
+            Console.WriteLine($"{device.Name} | Status: {device.Status}");
+        }
+        Console.WriteLine("----------------------------");
+    }
+
+    public void PrintAvailableDevices(List<DeviceType> devices)
+    {
+        Console.WriteLine("------- AVAILABLE DEVICES ------");
+        foreach (var device in devices)
+        {
+            Console.WriteLine($"{device.Name}");
         }
         Console.WriteLine("----------------------------");
     }
