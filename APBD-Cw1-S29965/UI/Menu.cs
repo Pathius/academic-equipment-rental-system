@@ -1,3 +1,4 @@
+using APBD_Cw1_S29965.Data;
 using APBD_Cw1_S29965.Demo;
 using APBD_Cw1_S29965.Enums;
 using APBD_Cw1_S29965.Models.Device;
@@ -46,6 +47,8 @@ public class Menu
             Console.WriteLine("10) Generate report");
             Console.WriteLine("--- Other ---");
             Console.WriteLine("11) Run demo scenario");
+            Console.WriteLine("12) Save data");
+            Console.WriteLine("13) Load data");
             Console.WriteLine("0)  Exit");
             Console.Write("Select option: ");
 
@@ -66,6 +69,14 @@ public class Menu
                     case "9": _ui.PrintOverdueRentals(_rentalService.GetAllOverdueRentals()); break;
                     case "10": _ui.PrintReport(_rentalService.GenerateReport()); break;
                     case "11": _demo.Run(); break;
+                    case "12":
+                        JsonDataHandler.Save(_deviceService, _userService, _rentalService);
+                        Console.WriteLine("Data saved to data.json");
+                        break;
+                    case "13":
+                        JsonDataHandler.Load(_deviceService, _userService, _rentalService);
+                        Console.WriteLine("Data loaded from data.json");
+                        break;
                     case "0": return;
                     default: Console.WriteLine("Invalid option"); break;
                 }

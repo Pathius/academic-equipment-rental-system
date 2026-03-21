@@ -17,6 +17,11 @@ public class RentalService : IRentalService
         _deviceService = deviceService;
     }
 
+    public void Clear()
+    {
+        _rentals.Clear();
+    }
+
     public void RentDevice(UserType user, DeviceType device, DateTime dueDate)
     {
         if (device.Status != DeviceStatus.Available)
@@ -73,6 +78,16 @@ public class RentalService : IRentalService
         return _rentals
             .Where(rental => rental.ReturnDate is null && rental.DueDate < DateTime.Now)
             .ToList();
+    }
+
+    public List<RentalRecord> GetAll()
+    {
+        return _rentals.ToList();
+    }
+
+    public void LoadRental(RentalRecord rental)
+    {
+        _rentals.Add(rental);
     }
 
     public RentalReport GenerateReport()

@@ -5,6 +5,7 @@ namespace APBD_Cw1_S29965.Services.Devices;
 
 public interface IDeviceService
 {
+    void Clear();
     void AddDevice(DeviceType device);
     void RemoveDevice(DeviceType device);
     List<DeviceType> GetAll();
