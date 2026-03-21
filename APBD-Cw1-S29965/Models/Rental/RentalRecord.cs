@@ -1,7 +1,7 @@
 using UserType = APBD_Cw1_S29965.Models.User.User;
 using DeviceType = APBD_Cw1_S29965.Models.Device.Device;
 
-namespace APBD_Cw1_S29965.Models;
+namespace APBD_Cw1_S29965.Models.Rental;
 
 public class RentalRecord
 {
