@@ -25,4 +25,14 @@ public class ConsoleUI
         }
         Console.WriteLine("----------------------------");
     }
+
+    public void PrintActiveRentals(string userName, List<RentalRecord> rentals)
+    {
+        Console.WriteLine($"------- ACTIVE RENTALS FOR {userName} ------");
+        foreach (var rental in rentals)
+        {
+            Console.WriteLine($"{rental.RentedDevice.Name} | Due date: {rental.DueDate:yyyy-MM-dd}");
+        }
+        Console.WriteLine("----------------------------");
+    }
 }
